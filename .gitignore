@@ -1,0 +1,8 @@
+# Never commit private wallets or backups
+*wallet*.json
+*Wallet*.json
+*backup*.json
+*Backup*.json
+*PRIVATE*
+*.zip
+.env
