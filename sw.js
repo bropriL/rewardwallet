@@ -1,4 +1,8 @@
-const CACHE='rewardwallet-v0.3.1';const FILES=['./','./index.html','./styles.css','./rewards.js','./seed.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rewardwallet-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{let r=event.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;let allowed=FILES.some(f=>new URL(f,self.location.href).pathname===new URL(r.url).pathname);if(!allowed&&r.mode!=='navigate')return;event.respondWith(caches.open(CACHE).then(async c=>{let hit=await c.match(r,{ignoreSearch:true});if(hit)return hit;if(r.mode==='navigate'){let page=await c.match('./index.html');if(page)return page}return fetch(r)}))});
+/* Versioned, scope-specific offline cache. Never touches wallet storage. */
+const PREFIX='rewardwallet-shell:'+self.registration.scope+':', CACHE=PREFIX+'0.3.2';
+const FILES=['./','./index.html','./styles.css','./rewards.js','./seed.js','./storage.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const URLS=new Set(FILES.map(f=>new URL(f,self.registration.scope).href));
+self.addEventListener('install',event=>event.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll([...URLS].map(u=>new Request(u,{cache:'reload'})));})()));
+// Do not skipWaiting: the new version activates once old clients close, avoiding mixed releases.
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;u.search='';u.hash='';if(!URLS.has(u.href))return;event.respondWith((async()=>{let c=await caches.open(CACHE),hit=await c.match(u.href);return hit||fetch(r);})());});
