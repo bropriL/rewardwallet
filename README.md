@@ -1,4 +1,4 @@
-# RewardWallet v0.3.1 — public application
+# RewardWallet v0.3.2 — public application
 
 A free, iPhone-first, static Progressive Web App (PWA). No API, paid subscription, bank login, analytics, database server or backend. All rewards, settings and custom merchants stay in local browser storage. No card numbers are needed.
 
@@ -30,18 +30,29 @@ Official help: https://docs.github.com/en/pages/getting-started-with-github-page
 
 ## Technical notes
 
-- `index.html`, `styles.css`: responsive user interface; `app.js`: user actions and persistence; `rewards.js`: pure rule and valuation engine; `seed.js`: empty wallet and generic merchant directory; `manifest.webmanifest`, `sw.js`, icons: PWA installation and offline caching.
+- `index.html`, `styles.css`: responsive user interface; `app.js`: user actions; `storage.js`: validated local storage, recovery and diagnostics; `rewards.js`: pure rule and valuation engine; `seed.js`: empty wallet and generic merchant directory; `manifest.webmanifest`, `sw.js`, icons: PWA installation and offline caching.
 - Each saved card has one native reward currency, base rate, zero or more methods and zero or more rules. The card's selected cash or preferred method determines its monetary rank. Multi-currency rewards on a single card are not supported in this version. There is no standalone conversion calculator.
 - Total rate rules replace the base; merchant/brand/portal/payment rules outrank category rules at the same priority. Set an explicit higher priority to resolve an issuer-specific precedence. Conflicting equally specific total rules are flagged and unranked rather than guessed. Additive rules are assumed explicitly stackable with the winning rate and each other. Exclusions only remove the affected rule; other eligible rates or base may still apply. For a true zero-reward exception add a specific total-rate rule of zero. Unknown activation, channel or cap eligibility is not counted. Rules needing details that were not entered may not appear in a category-only result.
 - Points/miles monetary comparison = earning units per dollar × cents per unit. This produces an equivalent percentage; no purchase amount or conversion calculator is required. Rankings exclude interest, surcharges, foreign transaction fees and nonmonetary benefits. They assume eligible domestic purchases; merchant codes, merchant acceptance and bank terms need manual verification. Notes do not automatically affect the engine.
-- LocalStorage key `rewardwallet-v3`. JSON backup contains card data, saved merchants and default mode. Import replaces current data after confirmation. Older Lite array backups can be imported as cash-equivalent rules; review the converted cards and configure native point/mile values yourself. Import replaces the existing wallet, so back it up first if needed. The same storage key is retained for upgrades; existing local wallets are not reset.
-- SW uses versioned same-origin caches; all files needed for the app are precached. Update the cache version when releasing a new build. First install and future software updates need internet; after caching, calculations and wallet editing are offline. Deleting the home screen app, clearing website data, storage eviction or changing site origin may remove access to local data. Export backups.
-- Source code has no third-party dependencies; no build tools required. For local developer testing, run `python -m http.server 8000` from the project root and open `http://localhost:8000` (not for phone installation). `node test-engine.cjs` runs 16 engine tests (Node 18+).
+- LocalStorage key `rewardwallet-v3`. JSON backup contains card data, saved merchants and default mode. Import replaces current data after confirmation. Older Lite array backups can be imported as cash-equivalent rules; review the converted cards and configure native point/mile values yourself. Import replaces the existing wallet, so back it up first if needed. The same storage key and schema 3 are retained for upgrades and compatible v0.3.1 exports. Unknown future schema versions are rejected rather than silently downgraded. The hotfix verifies writes, stores a previous valid recovery copy and prevents overwriting unreadable data except during explicit recovery/restore (the unreadable original is retained under a separate local key). Do not clear browser data. Safari and the installed iPhone PWA use separate storage. Export in one, import in the other. Persistent storage requests may be denied; local recovery copies are not independent of browser eviction. Export initiation is not proof the file reached Files.
+- SW uses versioned scope-specific caches; all app files are precached. New versions wait until old clients close, rather than forcing a reload. Save/export first, then close every open app window and reopen. Update the cache version when releasing a new build. First install and future software updates need internet; after caching, calculations and wallet editing are offline. Deleting the home screen app, clearing website data, storage eviction or changing site origin may remove access to local data. Export backups.
+- Source code has no third-party dependencies; no build tools required. For local developer testing, run `python -m http.server 8000` from the project root and open `http://localhost:8000` (not for phone installation). `node test-engine.cjs` runs 16 engine tests; `node test-storage.cjs` runs 16 storage tests (Node 18+).
 
 ## Verification
 
-The public seed contains zero cards. Tests use fictional card profiles, not personal data. Existing saved wallets remain on the device. iPhone installation and offline operation require testing after hosting. No website has been deployed.
+The public seed contains zero cards. Tests use fictional card profiles, not personal data. Existing saved wallets remain on the device. The 16 engine and 16 storage tests passed, plus mobile-width simulated-storage UI tests. Real service worker update/offline tests and actual iPhone storage remain unverified; browser navigation was blocked in the build environment. This package has not been deployed.
 
 ## Privacy and publishing
 
 Only publish the public app package. Keep exported JSON files outside the repository. The app has no upload or sync function; import reads a file in the browser. A `.gitignore` is included as a precaution for Git command-line use, but browser uploads can bypass it. If private data was already committed, removing a file in a new commit does not remove it from Git history.
+
+## v0.3.2 hotfix release notes
+
+- HF-001: environment identification and separate-wallet explanation.
+- HF-002: verified local writes, previous known-good recovery, persistent storage request.
+- HF-003: distinguish empty from corrupted, block edits until recovery, explicit restore.
+- HF-004: schema 3 compatible backups, reject unknown schema, validate before restore.
+- HF-005: scope-specific offline cache; no forced update reload; same manifest and URL.
+- HF-006: settings diagnostics for saves, export initiation, recovery and persistent storage.
+
+No reward engine, catalog, wallet redesign, server or API changes.
