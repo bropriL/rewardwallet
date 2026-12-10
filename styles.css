@@ -123,3 +123,25 @@ dd {margin:0;text-align:right;overflow-wrap:anywhere;}
 
 /* M4.2: potential rewards remain visually separate from confirmed earnings. */
 .result-rates{text-align:right;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.potential-rate{color:var(--warn,#E5BB77);font-weight:700;font-size:1rem;overflow-wrap:anywhere}.potential-description{margin:8px 0 4px}.potential-action{font-size:.9rem;min-height:44px}.compact-notices{font-size:.83rem;margin:6px 0;line-height:1.4}.rule-marker{color:var(--warn,#E5BB77);font-size:.85em;white-space:nowrap}.compact-rule-detail{margin:3px 0 0;font-size:.82rem}.compact-rule-detail summary{min-height:0;padding:4px 0;color:var(--muted);font-size:.82rem}.compact-rule-detail p{margin:4px 0}.help-steps{padding-left:1.4rem;line-height:1.55}.help-steps li{margin-bottom:10px}#context{scroll-margin-top:12px}
+
+/* M5: scroll only within the matrix, with sticky axes and an opaque corner. */
+.compare-panel {padding:12px;}
+.matrix-scroll {max-height:min(55vh,560px);max-height:min(55dvh,560px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px;}
+.compare-table {border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;}
+.compare-table th,.compare-table td {padding:5px;min-width:104px;max-width:130px;width:112px;overflow-wrap:anywhere;vertical-align:middle;}
+.compare-table thead th {position:sticky;top:0;z-index:2;background:var(--elevated);text-align:center;}
+.compare-table th:first-child {position:sticky;left:0;z-index:1;background:var(--panel);min-width:140px;width:140px;max-width:140px;text-align:left;overflow-wrap:break-word;word-break:normal;hyphens:none;padding-inline:8px;}
+.compare-table thead th:first-child {z-index:3;background:var(--elevated);}
+.matrix-cell {width:100%;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:5px;font-size:13px;line-height:1.3;background:var(--bg);}
+.matrix-cell small {font-size:11px;line-height:1.25;}
+.matrix-cell.matrix-winner {background:#35584b;border-color:var(--accent);color:var(--accent);}
+.matrix-cell.matrix-winner small:not(.warn) {color:var(--accent);}
+.checkline {display:flex;align-items:center;gap:9px;min-height:44px;margin:4px 0;color:var(--ink);}
+.checkline input {margin:0;}
+#compareOptions {border:1px solid var(--line);padding:10px;border-radius:10px;margin-top:8px;}
+.filter-list {max-height:240px;overflow:auto;}
+.settings-section {padding:4px 14px 10px;}
+.settings-section>summary {font-weight:650;font-size:16px;}
+.settings-section:not([open]) {padding-bottom:4px;}
+dialog {color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;width:min(480px,calc(100% - 24px));max-height:85vh;max-height:85dvh;overflow:auto;}
+dialog::backdrop {background:rgba(0,0,0,.65);}
