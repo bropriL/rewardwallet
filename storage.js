@@ -10,7 +10,8 @@ function decode(raw,E){
  if(!allowed(raw.mode,Object.keys(E.modes))||raw.merchants!==undefined&&!Array.isArray(raw.merchants))throw Error('Invalid wallet preferences or merchants.');
  for(const c of raw.cards){
   if(!obj(c)||typeof c.name!=='string'||!allowed(c.unit,['cash','points','miles'])||c.rules!==undefined&&!Array.isArray(c.rules)||c.methods!==undefined&&!Array.isArray(c.methods))throw Error('Invalid card record.');
-  for(const r of c.rules||[]){if(!obj(r)||!allowed(r.kind,['category','merchant','brand','portal','payment'])||!allowed(r.apply,['replace','add'])||!allowed(r.activation,['none','unknown','active','inactive'])||!allowed(r.channel,['','direct','thirdparty','online','inperson'])||r.enabled!==undefined&&typeof r.enabled!=='boolean')throw Error('Invalid reward rule.');}
+  if(c.benefits!==undefined&&typeof c.benefits!=='string'||c.annualFee!==undefined&&!(typeof c.annualFee==='number'||typeof c.annualFee==='string'))throw Error('Invalid card reference metadata.');
+  for(const r of c.rules||[]){if(!obj(r)||!allowed(r.kind,['category','merchant','brand','portal','payment'])||!allowed(r.apply,['replace','add'])||!allowed(r.activation,['none','unknown','active','inactive'])||!allowed(r.channel,['','direct','thirdparty','online','inperson'])||r.enabled!==undefined&&typeof r.enabled!=='boolean')throw Error('Invalid reward rule.');if(r.unsupportedReason!==undefined&&typeof r.unsupportedReason!=='string')throw Error('Invalid unsupported rule metadata.');}
   for(const m of c.methods||[]){if(!obj(m)||!allowed(m.type,['cash','estimate']))throw Error('Invalid redemption method.');}
  }
  return E.cleanState(raw);

@@ -114,3 +114,6 @@ dd {margin:0;text-align:right;overflow-wrap:anywhere;}
 #profileContent .rank>strong {text-align:right;max-width:42%;overflow-wrap:anywhere;}
 #profileContent dd {white-space:pre-wrap;}
 @media(max-width:350px){.wallet-toggle {gap:6px;}.card-glyph {width:32px;height:24px;}.base-rate strong {font-size:15px;}.wallet-name strong {font-size:14px;}}
+
+/* M3 guided card management */
+.wizard-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 18px}.wizard-progress span{height:5px;border-radius:6px;background:var(--line)}.wizard-progress .done{background:var(--accent)}#managerContent h2{overflow-wrap:anywhere}#managerContent .actions button{flex:1 1 auto}#managerContent .rank strong{overflow-wrap:anywhere}#managerError:not(:empty){border:1px solid var(--error);padding:10px;border-radius:8px}#profileContent details button{margin-top:8px}#managerContent .rule .between{flex-wrap:wrap}#managerContent .rule strong{overflow-wrap:anywhere;min-width:0}

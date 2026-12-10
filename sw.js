@@ -1,5 +1,5 @@
 /* Versioned, scope-specific offline cache. Never touches wallet storage. */
-const PREFIX='rewardwallet-shell:'+self.registration.scope+':', CACHE=PREFIX+'0.4.0-dev.m2';
+const PREFIX='rewardwallet-shell:'+self.registration.scope+':', CACHE=PREFIX+'0.4.0-dev.m3';
 const FILES=['./','./index.html','./styles.css','./rewards.js','./seed.js','./storage.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const URLS=new Set(FILES.map(f=>new URL(f,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll([...URLS].map(u=>new Request(u,{cache:'reload'})));})()));
