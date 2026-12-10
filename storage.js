@@ -1,4 +1,4 @@
-/* RewardWallet v0.3.2: local-only, compatible with schema 3. */
+/* RewardWallet: local-only, compatible with wallet schema 3. */
 (function(root){'use strict';
 const KEY='rewardwallet-v3', RECOVERY=KEY+'-recovery', META=KEY+'-meta', QUARANTINE=KEY+'-unreadable';
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -17,7 +17,7 @@ function decode(raw,E){
  }
  return E.cleanState(raw);
 }
-const BACKUP_FORMAT='RewardWallet', BACKUP_VERSION=1, APP_VERSION='0.4.0-dev.m5.2';
+const BACKUP_FORMAT='RewardWallet', BACKUP_VERSION=1, APP_VERSION='0.4.0';
 function backupFilename(kind,data,clock=()=>new Date().toISOString()){
  if(kind!=='complete-backup'&&kind!=='legacy-backup')throw Error('Unknown backup type.');
  const when=kind==='complete-backup'?data.exportedAt:clock();
