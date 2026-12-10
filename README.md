@@ -1,58 +1,55 @@
-# RewardWallet v0.3.2 — public application
+# RewardWallet v0.4.0 — Mobile Experience & Card Onboarding Update
 
-A free, iPhone-first, static Progressive Web App (PWA). No API, paid subscription, bank login, analytics, database server or backend. All rewards, settings and custom merchants stay in local browser storage. No card numbers are needed.
+RewardWallet is a free, iPhone-first static Progressive Web App (PWA) that compares rewards on credit cards you already hold. No accounts, bank connections, APIs, analytics, paid dependencies or backend. Your active wallet is stored on your device; the public app starts empty. The bundled catalog contains 20 public U.S. card configurations, not personal cards.
 
-## Install on iPhone (free GitHub Pages)
+## Install or update
 
-1. Extract the ZIP on your computer. The ZIP contains the app files at its root.
-2. Sign into GitHub (free) and create a **public** repository named `rewardwallet` at https://github.com/new. Do not upload personal wallet backups, screenshots or card account details. Only upload the supplied static application files. The public application starts with an empty wallet; private cards must be entered or imported on the device.
-3. In the repository, choose **Add file > Upload files** (or the uploading an existing file link in an empty repo). Upload the extracted files, not the ZIP or the containing folder. `index.html` must be at the repository root. Commit to the `main` branch. The `.nojekyll` file is optional for this application.
-4. Open **Settings > Pages**. Under Build and deployment, select **Deploy from a branch**, choose `main` and `/ (root)`, then Save. Once published, open the URL shown in Pages, normally `https://YOUR-USERNAME.github.io/rewardwallet/`. Make sure the site uses HTTPS. GitHub Pages hosts static files for free in public repositories; there is no dedicated server to administer.
-5. On your iPhone, open that exact HTTPS address in Safari. Tap Share > Add to Home Screen; enable **Open as Web App** if offered, then tap Add.
-6. Launch RewardWallet using the new home screen icon while connected. On the welcome screen choose Add card or Import wallet. For a private wallet JSON, save it to the iPhone Files app and select it with Import wallet. Import replaces existing cards/preferences after confirmation; export first if you already have cards. Never upload wallet JSON to GitHub. In Settings, check that the offline cache is ready. Turn on airplane mode (Wi-Fi off) and close and reopen the app. Try Dining and Gas. Add a test card, close and reopen again, and confirm it remains. Remove the test card when done. The cache and storage are subject to iOS retention policies.
+Use your existing GitHub Pages HTTPS URL. The application identity, manifest, origin and `rewardwallet-v3` storage key are unchanged. Do not uninstall the existing PWA or clear website data to update.
 
-Official help: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site and https://support.apple.com/guide/iphone/iphea86e5236/ios
+For a new installation, publish only the reviewed public application files at the repository root on GitHub Pages (main, root), then open the Pages URL in Safari and choose Share → Add to Home Screen. Open the installed app online to initialize its cache. See [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [Apple's installation help](https://support.apple.com/guide/iphone/iphea86e5236/ios).
+
+For an existing installation: export and verify a private backup before updating. Finish active-card edits or save and exit a draft. In v0.4.0, go to Settings → About & updates → Check for app update (in v0.3.2, the button is in Settings). If a new version is waiting, close all app windows on the same origin and reopen online. Verify the version and card data before relying on it. Keep your old backup. A new service worker waits rather than forcing an immediate reload.
 
 ## Daily use
 
-- **Lookup**: tap a category or type a merchant. Taco Bell suggests Dining; Shell suggests Gas. Choose a category yourself for unknown merchants. Use More categories for less common purchase types. Results display the highest eligible rate and underlying reward reason. Open Purchase details only to supply brand, booking portal, payment method or channel when needed. Booking portals are suggested from your saved card rules; specify purchase channel when a rule requires it. You can save custom merchants for later. Actual merchant category codes and acceptance can vary; the app is not connected to a live network.
-- **Wallet**: view, add, edit or delete cards. The public app starts empty. Add cards manually or import a private backup; enter verified reward rates and valuations yourself.
-- **Compare**: category matrix. Merchant/brand/channel-specific rules require Lookup.
-- **Settings**: choose estimated value (default, based on each card's preferred redemption), cash back only, or native rewards (no winner). Export/import JSON backups and manage saved merchants. The app does not automatically sync across devices.
+- **Lookup:** search the actual merchant or select a purchase category. In Purchase details, specify brand, booking portal, payment method or channel when relevant. Confirm a bonus only when its description matches your purchase. Green highlights the highest currently eligible comparable rate; yellow “Up to” shows a possible higher total, not extra cash on top or a guaranteed winner. Open Reward breakdown for the calculation. Save unknown merchants with a category for future searches.
+- **Wallet:** expand cards for rates and compact rule warnings. Open a card profile to edit information, earning rules, redemption methods or references. Add a card from a template or use Manual setup. The four-step wizard supports persistent unfinished drafts; drafts do not count toward recommendations until activated. Canceling existing-card edits leaves the saved card unchanged.
+- **Compare:** scroll the chart horizontally and vertically; purchase labels and card headers remain fixed within it. Select active cards and categories, toggle highlighting, and tap a reward cell for an explanation. Selections persist, new cards are included by default, and filtering never changes Lookup or Wallet. Compare uses general category or portal contexts, not confirmed merchant-specific purchase details.
+- **Settings:** five collapsible sections: General preferences, Merchant management, Backup & restore, Storage & data health, About & updates. The last section includes practical usage examples and update controls.
 
-## Add a card
+## Rewards and templates
 
-1. Wallet > Add card. Enter the product name, optional issuer and payment network.
-2. Choose cash back, points or miles and enter the base earning rate: 2 for 2%, or 1.5 for 1.5 points per dollar. Use 0 for no base earning.
-3. For points or miles, optionally add any number of redemption methods, each with a name, type (cash or non-cash/estimate) and cents per unit. Choose the preferred method and the actual cash method if applicable. E.g., a hypothetical travel valuation of 1.5 cents per mile is entered as `1.5`, not `0.015`. No valuation is required to save, but unknown values cannot be ranked in monetary modes. Cashback cards do not need methods. Only use values you have verified or deliberately estimated.
-4. Optionally add zero or more reward rules. Choose category, merchant, brand, portal or payment, enter a target and the earning rate in the card's currency. Select a total rate (replaces the normal rate) or additional bonus (only when explicitly stackable). Optional conditions include category, channel, activation, date range, spending cap and remaining amount, period label, exclusions, priority, notes and enable/disable. The app does not reset caps or track transactions. Check the purchase fits inside any remaining cap before using a capped rate.
-5. Save. The new card is included in comparisons immediately. Edit rules or methods later in Wallet.
+Enter the base earning rate as a percent for cash back or units per dollar for points/miles. For points/miles, configure optional redemption methods in cents per unit (e.g. 1.5 means 1.5 cents), selecting a preferred method and an actual cash method if available. Estimated value is units per dollar × cents per unit expressed as an equivalent percent. Cash back mode uses actual cash redemption; Native rewards shows original units without a cross-currency winner. Unknown valuations remain unranked, with the native rate shown when available.
 
-## Technical notes
+Total replacement rules replace base earnings; explicitly stackable additional rules add to the chosen rate. Specificity, priority, activation, date ranges, category, channel, payment, eligibility, exclusions and caps can affect rewards. Conflicting rules may be unranked. Unsupported/reference-only rewards do not earn. Potential rates explore compatible missing conditions, with a bounded search for complex combinations; they are not confirmed earnings. Caps and remaining amounts require manual maintenance; the app does not track purchases or reset caps. Merchant category codes, account-specific offers, interest, fees and nonmonetary benefits are not calculated. Verify actual issuer terms before using a recommendation.
 
-- `index.html`, `styles.css`: responsive user interface; `app.js`: user actions; `storage.js`: validated local storage, recovery and diagnostics; `rewards.js`: pure rule and valuation engine; `seed.js`: empty wallet and generic merchant directory; `manifest.webmanifest`, `sw.js`, icons: PWA installation and offline caching.
-- Each saved card has one native reward currency, base rate, zero or more methods and zero or more rules. The card's selected cash or preferred method determines its monetary rank. Multi-currency rewards on a single card are not supported in this version. There is no standalone conversion calculator.
-- Total rate rules replace the base; merchant/brand/portal/payment rules outrank category rules at the same priority. Set an explicit higher priority to resolve an issuer-specific precedence. Conflicting equally specific total rules are flagged and unranked rather than guessed. Additive rules are assumed explicitly stackable with the winning rate and each other. Exclusions only remove the affected rule; other eligible rates or base may still apply. For a true zero-reward exception add a specific total-rate rule of zero. Unknown activation, channel or cap eligibility is not counted. Rules needing details that were not entered may not appear in a category-only result.
-- Points/miles monetary comparison = earning units per dollar × cents per unit. This produces an equivalent percentage; no purchase amount or conversion calculator is required. Rankings exclude interest, surcharges, foreign transaction fees and nonmonetary benefits. They assume eligible domestic purchases; merchant codes, merchant acceptance and bank terms need manual verification. Notes do not automatically affect the engine.
-- LocalStorage key `rewardwallet-v3`. JSON backup contains card data, saved merchants and default mode. Import replaces current data after confirmation. Older Lite array backups can be imported as cash-equivalent rules; review the converted cards and configure native point/mile values yourself. Import replaces the existing wallet, so back it up first if needed. The same storage key and schema 3 are retained for upgrades and compatible v0.3.1 exports. Unknown future schema versions are rejected rather than silently downgraded. The hotfix verifies writes, stores a previous valid recovery copy and prevents overwriting unreadable data except during explicit recovery/restore (the unreadable original is retained under a separate local key). Do not clear browser data. Safari and the installed iPhone PWA use separate storage. Export in one, import in the other. Persistent storage requests may be denied; local recovery copies are not independent of browser eviction. Export initiation is not proof the file reached Files.
-- SW uses versioned scope-specific caches; all app files are precached. New versions wait until old clients close, rather than forcing a reload. Save/export first, then close every open app window and reopen. Update the cache version when releasing a new build. First install and future software updates need internet; after caching, calculations and wallet editing are offline. Deleting the home screen app, clearing website data, storage eviction or changing site origin may remove access to local data. Export backups.
-- Source code has no third-party dependencies; no build tools required. For local developer testing, run `python -m http.server 8000` from the project root and open `http://localhost:8000` (not for phone installation). `node test-engine.cjs` runs 16 engine tests; `node test-storage.cjs` runs 16 storage tests (Node 18+).
+The offline template library covers 20 cards across eight issuer labels. Public terms were researched on December 9, 2026; see [M4-TEMPLATE-RESEARCH.md](M4-TEMPLATE-RESEARCH.md) for sources and assumptions. Templates are starting configurations, not automatic issuer updates or personalized offers. A saved card is independent of its template. Apple Card has required payment-method rules; optional eligibility must still be confirmed. The app does not fetch card terms or automatically update existing cards.
 
-## Verification
+## Backup, restore and privacy
 
-The public seed contains zero cards. Tests use fictional card profiles, not personal data. Existing saved wallets remain on the device. The 16 engine and 16 storage tests passed, plus mobile-width simulated-storage UI tests. Real service worker update/offline tests and actual iPhone storage remain unverified; browser navigation was blocked in the build environment. This package has not been deployed.
+In Settings → Backup & restore, export a **complete wallet** to preserve active cards, rules, redemption values, card metadata, unfinished drafts, custom merchants and supported preferences. Complete backup format 1 wraps wallet schema 3 with source app version and export date. File names use a short searchable convention, e.g. `RewardWallet-Full-v0.4-20261210-222316Z.json` (UTC timestamp).
 
-## Privacy and publishing
+To restore, choose Preview & restore backup, inspect counts and source, then explicitly confirm replacement of the entire wallet. Export the current wallet first. Valid earlier raw schema 3 and Lite array backups can be imported; missing preferences use defaults. Review converted legacy cards. Invalid or unsupported future formats are rejected. Selective restoration and merging are not supported.
 
-Only publish the public app package. Keep exported JSON files outside the repository. The app has no upload or sync function; import reads a file in the browser. A `.gitignore` is included as a precaution for Git command-line use, but browser uploads can bypass it. If private data was already committed, removing a file in a new commit does not remove it from Git history.
+Legacy-compatible export (`RewardWallet-Legacy-v0.3-...json`) is for v0.3.1/v0.3.2 only. It omits drafts, newer preferences and template metadata, and may reduce earnings to a conservative floor for advanced rules older engines cannot represent. Read the warning. Keep a full backup separately. **Never import a complete v0.4.0 backup into an older app or rely on old-engine calculations from an in-place downgrade.** See [M6-ACCEPTANCE.md](M6-ACCEPTANCE.md) for rollback instructions.
 
-## v0.3.2 hotfix release notes
+The wallet uses verified local writes and a previous verified recovery copy; unreadable data is preserved when explicitly restoring. Diagnostics distinguish permission to persist storage from actual save failures. Recovery is not independent of browser storage eviction. Safari and the installed iPhone PWA may have separate wallets; export and restore in the intended environment. Deleting the app, clearing browser data or changing the origin may lose access to saved data. An export initiation is not proof the file reached Files: check the file exists and is readable.
 
-- HF-001: environment identification and separate-wallet explanation.
-- HF-002: verified local writes, previous known-good recovery, persistent storage request.
-- HF-003: distinguish empty from corrupted, block edits until recovery, explicit restore.
-- HF-004: schema 3 compatible backups, reject unknown schema, validate before restore.
-- HF-005: scope-specific offline cache; no forced update reload; same manifest and URL.
-- HF-006: settings diagnostics for saves, export initiation, recovery and persistent storage.
+Do not upload private JSON, screenshots, card account information or local test bundles to GitHub. `.gitignore` is a precaution, not a guarantee (web uploads can bypass it). Removing a file from a later commit does not remove it from Git history. No personal card data was used in the supplied candidate tests.
 
-No reward engine, catalog, wallet redesign, server or API changes.
+## Local testing and implementation
+
+Static HTML/CSS/JavaScript, no build process. Core runtime files: `index.html`, `styles.css`, `app.js`, `rewards.js`, `seed.js`, `storage.js`, `sw.js`, `manifest.webmanifest`, and two icons. The service worker precaches same-origin shell assets, with scope-specific cache versioning. First install and updates need internet; after cache initialization, local calculations, templates and editing work offline subject to browser storage/cache retention.
+
+For desktop testing use a disposable browser profile and the supplied PowerShell smoke test server, or run `python -m http.server 8765 --bind 127.0.0.1` from the application root and open `http://127.0.0.1:8765/`. Do not use the production wallet for destructive tests. Node 18+ is needed only to run the development tests:
+
+```sh
+node test-engine.cjs
+node test-storage.cjs
+node test-card-management.cjs
+node test-templates.cjs
+node test-compare-settings.cjs
+node test-release.cjs /path/to/extracted-v0.3.2-app
+```
+
+The last test uses the original v0.3.1 public package with the v0.3.2 hotfix files overlaid, not production personal data. See [M6-DEVELOPMENT.md](M6-DEVELOPMENT.md) for final candidate test results and limitations. The supplied candidate is not proof of production deployment or iPhone acceptance. See [RELEASE-NOTES-v0.4.0.md](RELEASE-NOTES-v0.4.0.md) for release notes and [M6-ACCEPTANCE.md](M6-ACCEPTANCE.md) for the remaining release gates.
