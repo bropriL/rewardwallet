@@ -1,4 +1,6 @@
-# RewardWallet v0.4.0 — Mobile Experience & Card Onboarding Update
+# RewardWallet v0.4.1 — Merchant Directory Expansion
+
+This content update adds 200 built-in merchant search entries (240 unique built-in entries in total), prioritizing California and national chains. Merchant categories are lookup suggestions, not issuer merchant-category-code guarantees. The 20 card templates, wallet schema and offline architecture are unchanged. See [v0.4.1 release notes](RELEASE-NOTES-v0.4.1.md).
 
 RewardWallet is a free, iPhone-first static Progressive Web App (PWA) that compares rewards on credit cards you already hold. No accounts, bank connections, APIs, analytics, paid dependencies or backend. Your active wallet is stored on your device; the public app starts empty. The bundled catalog contains 20 public U.S. card configurations, not personal cards.
 
@@ -49,6 +51,7 @@ node test-storage.cjs
 node test-card-management.cjs
 node test-templates.cjs
 node test-compare-settings.cjs
+node test-merchants.cjs
 node test-release.cjs /path/to/extracted-v0.3.2-app
 ```
 
