@@ -17,7 +17,7 @@ function decode(raw,E){
  }
  return E.cleanState(raw);
 }
-const BACKUP_FORMAT='RewardWallet', BACKUP_VERSION=1, APP_VERSION='0.4.1';
+const BACKUP_FORMAT='RewardWallet', BACKUP_VERSION=1, APP_VERSION='0.4.1-dev.m2';
 function backupFilename(kind,data,clock=()=>new Date().toISOString()){
  if(kind!=='complete-backup'&&kind!=='legacy-backup')throw Error('Unknown backup type.');
  const when=kind==='complete-backup'?data.exportedAt:clock();

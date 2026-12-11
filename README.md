@@ -1,8 +1,8 @@
-# RewardWallet v0.4.1 — Merchant Directory Expansion
+# RewardWallet v0.4.1 — Merchant & Template Expansion
 
-This content update adds 200 built-in merchant search entries (240 unique built-in entries in total), prioritizing California and national chains. Merchant categories are lookup suggestions, not issuer merchant-category-code guarantees. The 20 card templates, wallet schema and offline architecture are unchanged. See [v0.4.1 release notes](RELEASE-NOTES-v0.4.1.md).
+This content update adds 200 built-in merchant search entries (240 unique built-in entries in total), prioritizing California and national chains. Merchant categories are lookup suggestions, not issuer merchant-category-code guarantees. Adds 10 credit card templates (30 total); the rewards engine, wallet schema and offline architecture are unchanged. See [v0.4.1 release notes](RELEASE-NOTES-v0.4.1.md).
 
-RewardWallet is a free, iPhone-first static Progressive Web App (PWA) that compares rewards on credit cards you already hold. No accounts, bank connections, APIs, analytics, paid dependencies or backend. Your active wallet is stored on your device; the public app starts empty. The bundled catalog contains 20 public U.S. card configurations, not personal cards.
+RewardWallet is a free, iPhone-first static Progressive Web App (PWA) that compares rewards on credit cards you already hold. No accounts, bank connections, APIs, analytics, paid dependencies or backend. Your active wallet is stored on your device; the public app starts empty. The bundled catalog contains 30 public U.S. card configurations, not personal cards.
 
 ## Install or update
 
@@ -25,7 +25,7 @@ Enter the base earning rate as a percent for cash back or units per dollar for p
 
 Total replacement rules replace base earnings; explicitly stackable additional rules add to the chosen rate. Specificity, priority, activation, date ranges, category, channel, payment, eligibility, exclusions and caps can affect rewards. Conflicting rules may be unranked. Unsupported/reference-only rewards do not earn. Potential rates explore compatible missing conditions, with a bounded search for complex combinations; they are not confirmed earnings. Caps and remaining amounts require manual maintenance; the app does not track purchases or reset caps. Merchant category codes, account-specific offers, interest, fees and nonmonetary benefits are not calculated. Verify actual issuer terms before using a recommendation.
 
-The offline template library covers 20 cards across eight issuer labels. Public terms were researched on December 9, 2026; see [M4-TEMPLATE-RESEARCH.md](M4-TEMPLATE-RESEARCH.md) for sources and assumptions. Templates are starting configurations, not automatic issuer updates or personalized offers. A saved card is independent of its template. Apple Card has required payment-method rules; optional eligibility must still be confirmed. The app does not fetch card terms or automatically update existing cards.
+The offline template library covers 30 cards. Original terms were researched on December 9, 2026; the 10 new templates were reviewed December 10, 2026. See [M4-TEMPLATE-RESEARCH.md](M4-TEMPLATE-RESEARCH.md) and the source links in each template. Templates are starting configurations, not automatic issuer updates or personalized offers. A saved card is independent of its template. Apple Card has required payment-method rules; optional eligibility must still be confirmed. The app does not fetch card terms or automatically update existing cards.
 
 ## Backup, restore and privacy
 
@@ -52,6 +52,7 @@ node test-card-management.cjs
 node test-templates.cjs
 node test-compare-settings.cjs
 node test-merchants.cjs
+node test-templates-m2.cjs
 node test-release.cjs /path/to/extracted-v0.3.2-app
 ```
 
