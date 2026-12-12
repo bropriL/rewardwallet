@@ -4,6 +4,8 @@ This content update adds 200 built-in merchant search entries (240 unique built-
 
 RewardWallet is a free, iPhone-first static Progressive Web App (PWA) that compares rewards on credit cards you already hold. No accounts, bank connections, APIs, analytics, paid dependencies or backend. Your active wallet is stored on your device; the public app starts empty. The bundled catalog contains 30 public U.S. card configurations, not personal cards.
 
+**Release status (local verification, December 11, 2026):** M1 and M2 accepted and closed. M3 local testing passed: 207/207 automated checks and 16/16 owner-reported browser scenarios (223/223 executed checks); all D01–D12 desktop requirements satisfied, including four carried forward from migration acceptance. Final documentation/candidate approval, commit and production release gates remain pending at this review. See [M3 acceptance, results and rollback plan](V0.4.1-M3-ACCEPTANCE.md).
+
 ## Install or update
 
 Use your existing GitHub Pages HTTPS URL. The application identity, manifest, origin and `rewardwallet-v3` storage key are unchanged. Do not uninstall the existing PWA or clear website data to update.
@@ -33,7 +35,7 @@ In Settings → Backup & restore, export a **complete wallet** to preserve activ
 
 To restore, choose Preview & restore backup, inspect counts and source, then explicitly confirm replacement of the entire wallet. Export the current wallet first. Valid earlier raw schema 3 and Lite array backups can be imported; missing preferences use defaults. Review converted legacy cards. Invalid or unsupported future formats are rejected. Selective restoration and merging are not supported.
 
-Legacy-compatible export (`RewardWallet-Legacy-v0.3-...json`) is for v0.3.1/v0.3.2 only. It omits drafts, newer preferences and template metadata, and may reduce earnings to a conservative floor for advanced rules older engines cannot represent. Read the warning. Keep a full backup separately. **Never import a complete v0.4.0 backup into an older app or rely on old-engine calculations from an in-place downgrade.** See [M6-ACCEPTANCE.md](M6-ACCEPTANCE.md) for rollback instructions.
+Legacy-compatible export (`RewardWallet-Legacy-v0.3-...json`) is for v0.3.1/v0.3.2 only. It omits drafts, newer preferences and template metadata, and may reduce earnings to a conservative floor for advanced rules older engines cannot represent. Read the warning. Keep a full backup separately. **Never import a complete v0.4.x backup into v0.3.x or rely on old-engine calculations from an in-place downgrade.** For a v0.4.1 release rollback, retain a verified pre-update v0.4.0 complete backup; do not assume code rollback restores data. See [V0.4.1-M3-ACCEPTANCE.md](V0.4.1-M3-ACCEPTANCE.md).
 
 The wallet uses verified local writes and a previous verified recovery copy; unreadable data is preserved when explicitly restoring. Diagnostics distinguish permission to persist storage from actual save failures. Recovery is not independent of browser storage eviction. Safari and the installed iPhone PWA may have separate wallets; export and restore in the intended environment. Deleting the app, clearing browser data or changing the origin may lose access to saved data. An export initiation is not proof the file reached Files: check the file exists and is readable.
 
@@ -56,4 +58,4 @@ node test-templates-m2.cjs
 node test-release.cjs /path/to/extracted-v0.3.2-app
 ```
 
-The last test uses the original v0.3.1 public package with the v0.3.2 hotfix files overlaid, not production personal data. See [M6-DEVELOPMENT.md](M6-DEVELOPMENT.md) for final candidate test results and limitations. The supplied candidate is not proof of production deployment or iPhone acceptance. See [RELEASE-NOTES-v0.4.0.md](RELEASE-NOTES-v0.4.0.md) for release notes and [M6-ACCEPTANCE.md](M6-ACCEPTANCE.md) for the remaining release gates.
+The last test uses the original v0.3.1 public package with the v0.3.2 hotfix files overlaid, not production personal data. See [RELEASE-NOTES-v0.4.1.md](RELEASE-NOTES-v0.4.1.md) for the accepted M1/M2 scope and [V0.4.1-M3-ACCEPTANCE.md](V0.4.1-M3-ACCEPTANCE.md) for final release gates. The verified runtime and test files are unchanged by the final documentation reconciliation. The original local automated worker tests were simulated; actual local browser results are owner-reported. Local acceptance is not proof of production deployment or installed iPhone acceptance. The previous stable release remains [v0.4.0](https://github.com/bropriL/rewardwallet/releases/tag/v0.4.0); its historical testing documentation is retained in [M6-DEVELOPMENT.md](M6-DEVELOPMENT.md) and [M6-ACCEPTANCE.md](M6-ACCEPTANCE.md).
