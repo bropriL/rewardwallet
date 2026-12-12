@@ -1,6 +1,223 @@
 window.RW_SEED={schema:3,mode:"estimated",merchants:[],cards:[]};
 window.RW_MERCHANTS=[['Taco Bell','dining'],['McDonald’s','dining'],['Starbucks','dining'],['Dutch Bros','dining'],['DoorDash','dining'],['Uber Eats','dining'],['Shell','gas'],['Chevron','gas'],['ARCO','gas'],['Costco Gas','gas'],['Safeway','groceries'],['Raley’s','groceries'],['Trader Joe’s','groceries'],['CVS','drugstore'],['Walgreens','drugstore'],['Costco','wholesale'],['Sam’s Club','wholesale'],['Walmart','retail'],['Target','retail'],['Best Buy','retail'],['Amazon','online'],['eBay','online'],['AMC Theatres','entertainment'],['Ticketmaster','entertainment'],['Netflix','streaming'],['Hulu','streaming'],['Lyft','transit'],['Uber','transit'],['Hotel direct','travel'],['Airline direct','travel'],['Rental car','travel'],['Cell phone bill','phone'],['Home Depot','home'],['Lowe’s','home']].map(([name,category])=>({name,category,brand:name==='Costco Gas'?'Costco':name}));
 
+// v0.4.1 merchant directory expansion: 200 additional offline search entries.
+window.RW_MERCHANTS.push(...[
+  // dining
+  ["In-N-Out Burger","dining"],
+  ["Jack in the Box","dining"],
+  ["Del Taco","dining"],
+  ["Carl's Jr.","dining"],
+  ["Habit Burger & Grill","dining"],
+  ["Panda Express","dining"],
+  ["Wienerschnitzel","dining"],
+  ["El Pollo Loco","dining"],
+  ["Farmer Boys","dining"],
+  ["Nation's Giant Hamburgers","dining"],
+  ["Super Duper Burgers","dining"],
+  ["Burgers and Brew","dining"],
+  ["Jimboy's Tacos","dining"],
+  ["Dos Coyotes Border Cafe","dining"],
+  ["Rubio's Coastal Grill","dining"],
+  ["Chick-fil-A","dining"],
+  ["Wendy's","dining"],
+  ["Burger King","dining"],
+  ["Five Guys","dining"],
+  ["Shake Shack","dining"],
+  ["Sonic Drive-In","dining"],
+  ["Dairy Queen","dining"],
+  ["KFC","dining"],
+  ["Popeyes","dining"],
+  ["Raising Cane's","dining"],
+  ["Wingstop","dining"],
+  ["Buffalo Wild Wings","dining"],
+  ["Church's Texas Chicken","dining"],
+  ["Chipotle","dining"],
+  ["QDOBA","dining"],
+  ["Subway","dining"],
+  ["Jersey Mike's Subs","dining"],
+  ["Jimmy John's","dining"],
+  ["Firehouse Subs","dining"],
+  ["Panera Bread","dining"],
+  ["Ike's Love & Sandwiches","dining"],
+  ["TOGO'S","dining"],
+  ["Mendocino Farms","dining"],
+  ["Round Table Pizza","dining"],
+  ["Mountain Mike's Pizza","dining"],
+  ["Pizza Guys","dining"],
+  ["Domino's","dining"],
+  ["Little Caesars","dining"],
+  ["Pizza Hut","dining"],
+  ["Papa Johns","dining"],
+  ["MOD Pizza","dining"],
+  ["Blaze Pizza","dining"],
+  ["California Pizza Kitchen","dining"],
+  ["Chili's","dining"],
+  ["Applebee's","dining"],
+  ["BJ's Restaurant & Brewhouse","dining"],
+  ["Olive Garden","dining"],
+  ["The Cheesecake Factory","dining"],
+  ["Black Bear Diner","dining"],
+  ["Denny's","dining"],
+  ["IHOP","dining"],
+  ["Red Robin","dining"],
+  ["Texas Roadhouse","dining"],
+  ["Outback Steakhouse","dining"],
+  ["The Old Spaghetti Factory","dining"],
+  ["Peet's Coffee","dining"],
+  ["Philz Coffee","dining"],
+  ["The Coffee Bean & Tea Leaf","dining"],
+  ["Dunkin'","dining"],
+  ["Baskin-Robbins","dining"],
+  // gas
+  ["76","gas"],
+  ["Valero","gas"],
+  ["Rotten Robbie","gas"],
+  ["Quik Stop","gas"],
+  ["Aisle 1","gas"],
+  ["Sinclair","gas"],
+  ["Speedway","gas"],
+  ["Texaco","gas"],
+  ["Phillips 66","gas"],
+  ["United Oil","gas"],
+  ["BP","gas"],
+  ["7-Eleven Fuel","gas"],
+  ["Maverik","gas"],
+  ["Pilot Travel Centers","gas"],
+  ["Flying J","gas"],
+  ["Love's Travel Stops","gas"],
+  ["Safeway Fuel Station","gas"],
+  ["Sam's Club Fuel","gas"],
+  ["Walmart Fuel","gas"],
+  ["ChargePoint","gas"],
+  ["Tesla Supercharger","gas"],
+  ["EVgo","gas"],
+  ["Electrify America","gas"],
+  ["EV Connect","gas"],
+  // groceries
+  ["Save Mart","groceries"],
+  ["FoodMaxx","groceries"],
+  ["Lucky Supermarkets","groceries"],
+  ["Bel Air","groceries"],
+  ["Nob Hill Foods","groceries"],
+  ["Nugget Markets","groceries"],
+  ["WinCo Foods","groceries"],
+  ["Grocery Outlet","groceries"],
+  ["Sprouts Farmers Market","groceries"],
+  ["ALDI","groceries"],
+  ["Albertsons","groceries"],
+  ["Vons","groceries"],
+  ["Pavilions","groceries"],
+  ["Ralphs","groceries"],
+  ["Stater Bros. Markets","groceries"],
+  ["Smart & Final","groceries"],
+  ["Food 4 Less","groceries"],
+  ["Foods Co","groceries"],
+  ["Cardenas Markets","groceries"],
+  ["Vallarta Supermarkets","groceries"],
+  ["Northgate Market","groceries"],
+  ["El Super","groceries"],
+  ["99 Ranch Market","groceries"],
+  ["H Mart","groceries"],
+  ["KP International Market","groceries"],
+  ["Bristol Farms","groceries"],
+  ["Gelson's","groceries"],
+  // drugstore
+  ["Duane Reade","drugstore"],
+  ["Good Neighbor Pharmacy","drugstore"],
+  ["Health Mart","drugstore"],
+  ["The Medicine Shoppe","drugstore"],
+  ["Capsule","drugstore"],
+  // travel
+  ["Southwest Airlines","travel"],
+  ["Delta Air Lines","travel"],
+  ["United Airlines","travel"],
+  ["American Airlines","travel"],
+  ["Alaska Airlines","travel"],
+  ["JetBlue","travel"],
+  ["Hawaiian Airlines","travel"],
+  ["Hilton","travel"],
+  ["Marriott","travel"],
+  ["Hyatt","travel"],
+  ["IHG Hotels & Resorts","travel"],
+  ["Wyndham","travel"],
+  ["Best Western","travel"],
+  ["Airbnb","travel"],
+  ["Vrbo","travel"],
+  ["Hertz","travel"],
+  ["Enterprise Rent-A-Car","travel"],
+  ["Booking.com","travel"],
+  // entertainment
+  ["Cinemark","entertainment"],
+  ["Regal Cinemas","entertainment"],
+  ["Dave & Buster's","entertainment"],
+  ["Fandango","entertainment"],
+  ["Disneyland","entertainment"],
+  ["Universal Studios Hollywood","entertainment"],
+  ["Six Flags","entertainment"],
+  ["Topgolf","entertainment"],
+  ["Live Nation","entertainment"],
+  ["StubHub","entertainment"],
+  // online
+  ["Etsy","online"],
+  ["Chewy","online"],
+  ["Temu","online"],
+  ["AliExpress","online"],
+  ["SHEIN","online"],
+  ["Newegg","online"],
+  ["Wayfair","online"],
+  ["StockX","online"],
+  ["Poshmark","online"],
+  ["Mercari","online"],
+  // retail
+  ["Apple","retail"],
+  ["Ross Dress for Less","retail"],
+  ["Marshalls","retail"],
+  ["TJ Maxx","retail"],
+  ["Kohl's","retail"],
+  ["Macy's","retail"],
+  ["REI","retail"],
+  ["IKEA","retail"],
+  ["Nordstrom","retail"],
+  ["Old Navy","retail"],
+  ["Gap","retail"],
+  ["H&M","retail"],
+  ["Dick's Sporting Goods","retail"],
+  ["Petco","retail"],
+  ["PetSmart","retail"],
+  // wholesale
+  ["BJ's Wholesale Club","wholesale"],
+  ["US Foods CHEF'STORE","wholesale"],
+  ["Restaurant Depot","wholesale"],
+  // streaming
+  ["Disney+","streaming"],
+  ["HBO Max","streaming"],
+  ["YouTube Premium","streaming"],
+  ["Spotify","streaming"],
+  ["Apple Music","streaming"],
+  ["Apple TV+","streaming"],
+  ["Paramount+","streaming"],
+  ["Peacock","streaming"],
+  // transit
+  ["SacRT","transit"],
+  ["BART","transit"],
+  ["Caltrain","transit"],
+  ["LA Metro","transit"],
+  ["Muni","transit"],
+  // phone
+  ["AT&T","phone"],
+  ["Verizon","phone"],
+  ["T-Mobile","phone"],
+  ["Cricket Wireless","phone"],
+  ["Mint Mobile","phone"],
+  // home
+  ["Ace Hardware","home"],
+  ["Harbor Freight","home"],
+  ["Tractor Supply Co.","home"],
+  ["True Value","home"],
+  ["Floor & Decor","home"]
+].map(([name,category])=>({name,category,brand:name})));
+
 // Public, offline M4 template catalog. Never loaded into the active wallet automatically.
 window.RW_TEMPLATES=[
   {
@@ -1277,3 +1494,37 @@ window.RW_TEMPLATES=[
     "notes": "U.S. consumer card; standard eligible net purchases only. Confirm your account terms. Physical or virtual card number normally 1%; Apple Pay normally 2%; qualifying Apple purchases 3%; select partners require Apple Pay and additional conditions. Verify merchant terms in Wallet. Issuer label is product family; issuer transition terms may vary. Apple announced a planned Chase issuer transition in January 2026; confirm your current issuer/account terms."
   }
 ];
+
+// v0.4.1 M2: public standard U.S. card templates, reviewed 2026-12-10.
+(()=>{
+ const cats=['dining','gas','groceries','drugstore','travel','entertainment','online','retail','wholesale','streaming','transit','phone','home','other'];
+ const method=(id,name,value,type='cash')=>({id,name,value,type});
+ const cash=()=>[method('cash','Cash redemption',1)];
+ const rule=(id,target,rate,qualifier,extra={})=>({id,kind:'category',target,rate,qualifier,...extra});
+ const add=(id,name,issuer,network,program,unit,base,annualFee,source,sourceRefs,rules,methods,notes,benefits='')=>window.RW_TEMPLATES.push({id,templateId:id,name,issuer,network,program,unit,base,annualFee,source,sourceRefs,reviewed:'2026-12-10',rules,methods,preferred:methods[0]?.id||'',cashMethod:methods.find(m=>m.type==='cash')?.id||'',benefits,notes:'Standard eligible net purchases only. Verify your account terms. '+notes});
+ add('citi-double','Citi Double Cash','Citi','Mastercard','ThankYou Rewards','points',1,0,'https://www.citi.com/credit-cards/citi-double-cash-credit-card','https://www.citi.com/credit-cards/credit-card-rewards/citi-double-cash-credit-card-benefits',[
+  ...cats.map(k=>rule('repay-'+k,k,1,'Projection only: expect to repay this eligible purchase balance and meet Citi payment/Purchase Tracker requirements; this additional point is not earned at checkout.',{apply:'add'})),
+  {id:'citi-travel',kind:'portal',target:'Citi Travel',category:'travel',rate:3,apply:'add',qualifier:'Eligible hotel, rental car or attraction booked through Citi Travel; airfare excluded.'}
+ ],cash(),'1 point at purchase, 1 additional point as eligible purchase balance is repaid. Select the repayment projection only to estimate eventual earnings; no payment tracking. Eligible portal bookings add 3 points. Statement-credit redemption can affect payment rewards.','Citi Entertainment and other issuer benefits subject to terms.');
+ const quarterly=(q,start,end,items)=>items.map(([k,qual])=>rule(q+'-'+k,k,5,qual+'; purchase after activation and entirely within the verified remaining quarterly cap.',{activation:'unknown',start,end,cap:1500,remaining:null,capPeriod:q+' calendar quarter',sharedCap:'discover-'+q}));
+ add('discover-cash','Discover it Cash Back','Discover','Discover','Cashback Bonus','cash',1,0,'https://www.discover.com/credit-cards/cash-back/it-card/','https://www.discover.com/credit-cards/cash-back/cashback-calendar.html\nhttps://www.discovercard.com/discover/data/cashback/partners.shtml',[
+  ...quarterly('2026-Q4','2026-10-01','2026-12-31',[
+   ['dining','Eligible restaurant merchant under Discover Q4 2026 terms'],['entertainment','Eligible entertainment merchant under Discover Q4 2026 terms'],['phone','Eligible mobile or landline service paid online or by phone, not equipment or in-store'],['other','Eligible residential electricity, natural gas or water, or internet/cable/satellite service paid as specified by Discover; not standalone streaming or third-party payments']]),
+  ...quarterly('2027-Q1','2027-01-01','2027-03-31',[
+   ['groceries','Eligible grocery store under Discover Q1 2027 terms, not excluded superstores or wholesale clubs'],['home','Eligible home improvement store under Discover Q1 2027 terms'],['retail','Eligible department store under Discover Q1 2027 terms, not general retail']])
+ ],[],'Q4 2026 and Q1 2027 published categories only. Activate each applicable rule after issuer activation; enter the same verified remaining $1,500 combined cap on every rule in that quarter. Confirm eligibility at lookup. Choose Other for non-phone utilities. Dates do not reset automatically; manually update future quarters. The first-year match is not included in per-purchase earnings.');
+ add('usb-alt-go','U.S. Bank Altitude Go','U.S. Bank','Visa','Altitude Rewards','points',1,0,'https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html','https://rewards.usbank.com/benefits/card/AltitudeGoBenefits/program-rules',[
+  rule('dining','dining',4,'Eligible restaurant, takeout or delivery purchase within the current manually verified quarterly remaining cap',{cap:2000,remaining:null,capPeriod:'Calendar quarter'}),rule('grocery','groceries',2,'Eligible grocery store; excludes supercenters and wholesale clubs'),rule('fuel','gas',2,'Eligible gas station or EV charging; excludes supercenters and wholesale clubs'),rule('stream','streaming',2,'Eligible streaming provider per issuer terms')
+ ],[],'Update remaining dining cap each calendar quarter; no automatic reset. Redemption value varies by method and account eligibility; configure a verified value or use Native rewards. The annual streaming credit is not included in per-purchase rates.');
+ add('wf-journey','Wells Fargo Autograph Journey','Wells Fargo','Visa','Wells Fargo Rewards','points',1,95,'https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/','https://www.wellsfargo.com/rewards/\nhttps://www.nerdwallet.com/credit-cards/reviews/wells-fargo-autograph-journey',[
+  rule('hotel','travel',5,'Purchase classified by issuer as hotel/motel (not merely a third-party hotel booking)',{exclusiveGroup:'travel-type'}),rule('air','travel',4,'Purchase classified by issuer as airline or air carrier',{exclusiveGroup:'travel-type'}),rule('other-travel','travel',3,'Eligible other travel, not a hotel or airline transaction',{exclusiveGroup:'travel-type'}),rule('dining','dining',3,'Eligible restaurant merchant')
+ ],cash(),'Confirm one qualifying travel type; merchant category code controls rewards. Cash redemption reference 1 cent per point; verify actual redemption. Annual airline credit, transfer partners and welcome bonuses not modeled.');
+ add('amex-classic-green','American Express Classic Green','American Express','American Express','Membership Rewards','points',1,150,'https://global.americanexpress.com/card-benefits/detail/earn-membership-rewards-points/amex-green','https://www.americanexpress.com/en-us/travel/terms-and-conditions/\nhttps://www.americanexpress.com/en-us/credit-cards/credit-intel/american-express-points-value/',[
+  rule('travel','travel',3,'Eligible travel purchase under Classic Green terms'),rule('transit','transit',3,'Eligible transit purchase under Classic Green terms'),rule('dining','dining',3,'Eligible restaurant purchase under Classic Green terms')
+ ],[method('statement','Eligible charge statement credit',0.6)],'Existing Classic Green accounts only; confirm product and annual fee. Statement credit reference 0.6 cents per point; other redemption values vary. Credits and personalized offers not modeled.');
+ add('chase-rise','Chase Freedom Rise','Chase','Visa','Ultimate Rewards','points',1.5,0,'https://creditcards.chase.com/cash-back-credit-cards/freedom/rise','https://www.chase.com/personal/credit-cards/education/chase-cards/everything-to-know-about-chase-freedom-rise-starter-card',[],cash(),'1.5% equivalent when redeemed for cash at 1 cent per point.');
+ add('td-double','TD Double Up','TD Bank','Visa','TD Cash Back','cash',2,0,'https://www.td.com/us/en/personal-banking/credit-cards/double-up','https://www.td.com/us/en/personal-banking/credit-cards/my-double-up-credit-card',[],[],'Unlimited 2% cash back on eligible purchases; older account terms may differ.');
+ add('paypal-cashback','PayPal Cashback Mastercard','Synchrony Bank','Mastercard','PayPal Cash Rewards','cash',1.5,0,'https://www.paypal.com/us/digital-wallet/manage-money/paypal-cashback-mastercard','https://www.synchronybankterms.com/syfterms/html/PayPalCashbackRewardsTerms.htm',[{id:'paypal',kind:'payment',target:'PayPal checkout',rate:3,qualifier:'Eligible purchase through PayPal checkout using this card as funding source; not just a purchase at a merchant that accepts PayPal.'}],[],'Select PayPal checkout only when paying through PayPal with this card. Other eligible purchases earn 1.5%.');
+ add('fidelity-visa','Fidelity Rewards Visa Signature','Elan Financial Services','Visa','Fidelity Rewards','points',2,0,'https://www.fidelity.com/spend-save/visa-signature-card','https://www.fidelity.com/spend-save/faqs-rewards-credit-cards',[],[method('deposit','Eligible Fidelity account deposit',1,'estimate')],'2 points per dollar; 2% reference applies only to deposits into an eligible Fidelity account. Estimated mode uses that reference; cash mode remains unranked until you configure an eligible cash redemption. Other options may differ.');
+ add('navy-cash-plus','Navy Federal cashRewards Plus','Navy Federal','Visa / Mastercard','cashRewards','cash',2,0,'https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html','https://www.navyfederal.org/about/press-releases/2024/navy-federal-credit-union-launches-new-cashrewards-plus.html',[],[],'For cashRewards Plus only, not the standard 1.5% cashRewards card. Confirm your product; credit union membership requirements apply.');
+})();

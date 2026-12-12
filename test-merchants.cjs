@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const E=require('./rewards.js'),S=require('./storage.js');
+global.window={};require('./seed.js');
+const {RW_MERCHANTS:merchants,RW_SEED:seed,RW_TEMPLATES:templates}=window;
+const norm=E.norm,app=fs.readFileSync(require.resolve('./app.js'),'utf8');
+const dirFunctions=app.split('\n').filter(line=>line.startsWith('function directory()')||line.startsWith('function portalEntries()')).join('\n');
+function directory(state={cards:[],merchants:[]}){return vm.runInNewContext(dirFunctions+'\ndirectory()', {RW_MERCHANTS:merchants,norm,state});}
+const all=directory();let n=0;function t(name,fn){fn();n++;console.log('PASS '+name);}
+t('200 additions; 240 unique built-in entries',()=>{assert.equal(merchants.length,234);assert.equal(new Set(merchants.map(m=>norm(m.name))).size,234);assert.equal(all.length,240);assert.equal(new Set(all.map(m=>norm(m.name))).size,240);});
+t('category distribution and valid categories',()=>{const counts={};for(const m of all){assert.ok(E.categories[m.category]);assert.ok(m.name&&norm(m.name));counts[m.category]=(counts[m.category]||0)+1;}assert.deepEqual(counts,{dining:71,gas:31,groceries:31,drugstore:7,wholesale:5,retail:19,online:12,entertainment:12,streaming:11,transit:7,travel:21,phone:6,home:7});});
+t('all exact names are visible in the five-result search',()=>{for(const m of all){const q=norm(m.name);assert.ok(all.filter(x=>norm(x.name).includes(q)).slice(0,5).some(x=>norm(x.name)===q),m.name);}});
+t('California priorities and existing entries remain searchable',()=>{for(const [name,category] of [['Safeway','groceries'],['Raley’s','groceries'],['Bel Air','groceries'],['Nugget Markets','groceries'],['Save Mart','groceries'],['76','gas'],['Valero','gas'],['Rotten Robbie','gas'],['United Oil','gas'],['Safeway Fuel Station','gas'],['In-N-Out Burger','dining'],['Jimboy’s Tacos','dining'],['Dos Coyotes Border Cafe','dining'],['Nike','retail'],['Whole Foods Market','groceries'],['Exxon Mobil','gas']])assert.equal(all.find(m=>norm(m.name)===norm(name))?.category,category,name);assert.equal(all.find(m=>norm(m.name)===norm('Costco Gas')).brand,'Costco');});
+t('user-defined overrides take precedence; card merchants and portals still appear',()=>{const state={merchants:[{name:'Safeway',category:'other',brand:'Custom'}],cards:[{rules:[{kind:'merchant',target:'Fictional Merchant',category:'retail',enabled:true},{kind:'portal',target:'Fictional Travel',category:'travel',enabled:true}]}]};const d=directory(state);assert.equal(d.find(m=>norm(m.name)==='safeway').category,'other');assert.equal(d.find(m=>norm(m.name)==='safeway').brand,'Custom');assert.equal(d.find(m=>m.name==='Fictional Merchant').category,'retail');assert.equal(d.find(m=>m.name==='Fictional Travel').portal,'Fictional Travel');});
+t('built-in directory does not enter wallet storage or backups; catalog expanded',()=>{assert.equal(seed.cards.length,0);assert.equal(seed.merchants.length,0);assert.equal(templates.length,30);const b=S.completeBackup(E.cleanState(seed),E);assert.equal(b.wallet.merchants.length,0);assert.equal(b.appVersion,'0.4.1');});
+console.log(n+' merchant directory tests passed.');

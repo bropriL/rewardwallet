@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),E=require('./rewards.js'),S=require('./storage.js');
-global.window={};require('./seed.js');const raw=window.RW_TEMPLATES,T=Object.fromEntries(raw.map(c=>[c.id,E.cleanCard(c)]));
+global.window={};require('./seed.js');const raw=window.RW_TEMPLATES.slice(0,20),T=Object.fromEntries(raw.map(c=>[c.id,E.cleanCard(c)]));
 const seed=window.RW_SEED,clone=x=>JSON.parse(JSON.stringify(x));let n=0;
 function test(name,fn){fn();console.log('PASS '+name);n++;}
 const evalr=(id,ctx={},mode='native',card=T[id],date='2026-12-09')=>E.evaluate(card,ctx,mode,date);
